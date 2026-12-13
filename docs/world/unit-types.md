@@ -35,7 +35,7 @@ Cell next = Units.CellOf(Player.Instance).Offset(3, 0);
 Instance one = context.UnitTypes.Spawn(wolf, next);
 ```
 
-`Spawn` makes nothing until the game has loaded its mob table, which happens on the title screen, and in a room the cell has to be free (see [Units and turns](units.md)).
+`Spawn` makes nothing until the game has loaded its mob table, which happens on the title screen, and in a room the cell has to be free: the game won't spawn one next to another unit, on a wall or on a tile mark. `Units.NearestFreeCell` finds a free one (see [Units and turns](units.md)).
 
 ## How it works
 
