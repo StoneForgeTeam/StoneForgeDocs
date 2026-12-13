@@ -135,7 +135,7 @@ string[] logs = files.ListFiles(files.ModFolder, "*.txt");                // ful
 |---|---|
 | Relative paths | In the mod's own folder (`mods\<mod>\`). |
 | Reading | Anywhere in the game's folder (`ModFiles.GameFolder`) or Stoneshard's data folder (`ModFiles.DataFolder`, `%LOCALAPPDATA%\StoneShard`: saves, settings). |
-| Writing | Only in the data folder or the mod's own folder: never the game's files, the loader or other mods. |
+| Writing | Only in the data folder or the mod's own folder: never the game's files, the loader or other mods. A mod also can't write or delete its own `mod.json`, code (`.cs`, `.gml`) or libraries (`.dll`), so it can't change what it's allowed to do. |
 
 `Exists`, `DirectoryExists`, `ReadAllText`, `ReadAllLines`, `ReadAllBytes`, `ListFiles`, `WriteAllText`, `AppendAllText`, `WriteAllBytes`, `Delete`, `CreateDirectory`. A path outside what's allowed throws `UnauthorizedAccessException`.
 

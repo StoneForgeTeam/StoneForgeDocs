@@ -68,3 +68,5 @@ context.OpenUrl("https://github.com/StoneForgeTeam/StoneForge");   // in the pla
 `"trusted": true` asks for full access: the mod's own DLLs, the whole of .NET (networking, threads, files, reflection) and `Game.CallBuiltinUnrestricted`. It has every permission too. It runs only once the player allows it in the Mods window, warned that it can do anything a program on their PC can.
 
 Ask for it only when a mod truly needs it, such as for multiplayer networking. If what you need is the web, the clipboard or opening a page, ask for those permissions instead.
+
+The player allows what the mod asks for at that moment. If an update to the mod later asks for more (another permission, or full access), it's switched off until the player allows it again.
