@@ -1,6 +1,6 @@
 # Localization
 
-StoneForge's own interface (the Mods window, settings, warnings, loading status) follows the language selected in Stoneshard. Only US English (`en-US`) ships so far; anything without a translation stays in English. Logs and compiler messages are always in English.
+StoneForge's own interface (the Mods window, settings, warnings, loading status) follows the language selected in Stoneshard, in all of the game's languages. Logs and compiler messages are always in English.
 
 A C# mod can translate its own text the same way.
 
@@ -22,6 +22,19 @@ Each is a UTF-8 JSON object of keys and text:
   "settings.title": "Challenge settings"
 }
 ```
+
+## Your mod's name and description
+
+The Mods window shows `mod.name` and `mod.description` from your translation files when they're there, and `mod.json`'s `name` and `description` when they aren't:
+
+```json
+{
+  "mod.name": "Défis",
+  "mod.description": "Des défis quotidiens, avec leurs récompenses."
+}
+```
+
+These are read from the mod's folder each time the Mods window opens, so they're shown translated even while the mod is switched off.
 
 ## Reading text
 
@@ -72,7 +85,20 @@ A binding holds its target weakly: don't capture the target in the callback (use
 
 `MainMenu.AddButton`, `AddBefore`, `AddAfter` and `EscMenu.AddButton` take their text as a function, too, so it follows the language.
 
-Settings labels, item names and skill descriptions aren't translated for you: pass localized text when you define them. Dialogues, quests and contracts take text keys (`TextKey`, `TitleKey`...) from the mod's catalog.
+## Settings
+
+A setting's label, tooltip and a choice's options can be keys from your translation files. The settings page looks them up each time it's shown, so they follow the game's language without a reload:
+
+```csharp
+context.Settings.Toggle("hardcore", "settings.hardcore", false, tooltip: "settings.hardcore_tooltip");
+context.Settings.Choice("difficulty", "settings.difficulty", new[] { "difficulty.easy", "difficulty.hard" });
+```
+
+Text that isn't a key is shown as it is, so settings with plain labels still work.
+
+## Other text
+
+Item names and skill descriptions aren't translated for you: pass localized text when you define them. Dialogues, quests and contracts take text keys (`TextKey`, `TitleKey`...) from the mod's catalog.
 
 MSL mods keep their own localization: StoneForge doesn't change their text.
 
@@ -80,4 +106,4 @@ MSL mods keep their own localization: StoneForge doesn't change their text.
 
 Stoneshard's languages: Russian, English, Chinese, German, Spanish (Latin America), French, Italian, Portuguese, Polish, Turkish, Japanese and Korean. Check other scripts' characters and longer text in the game before shipping a translation.
 
-StoneForge's own catalog is `StoneForge.API/Localization/en-US.json` in its repository. More languages go beside it, named by culture; they're built into the API.
+StoneForge's own catalogs are in `StoneForge.API/Localization/` in its repository, one per language, named by culture and built into the API. `en-US.json` is the source; the other languages were machine-translated and haven't been checked by native speakers yet. Corrections are welcome: open an issue or a pull request.
