@@ -82,6 +82,7 @@ Stoneshard\mods\MyMod  mod.json
     <Nullable>enable</Nullable>
     <LangVersion>12</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
+    <!-- To use StoneForge's experimental APIs (see Compatibility and versions), add: <NoWarn>$(NoWarn);SF0001</NoWarn> -->
     <!-- StoneForge as installed in the game: STONESHARD_DIR, else the game folder this mod is in. -->
     <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == '' and '$(STONESHARD_DIR)' != ''">$(STONESHARD_DIR)\dotnet</StoneForgeSdkDir>
     <StoneForgeSdkDir Condition="'$(StoneForgeSdkDir)' == ''">$(MSBuildThisFileDirectory)..\..\dotnet</StoneForgeSdkDir>

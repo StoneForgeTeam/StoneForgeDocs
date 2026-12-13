@@ -11,6 +11,7 @@
 * [Save backups](getting-started/save-backups.md)
 * [Writing a mod](modding/writing-a-mod.md)
 * [Hot reload](modding/hot-reload.md)
+* [Compatibility and versions](modding/compatibility.md)
 
 ## Core concepts
 
