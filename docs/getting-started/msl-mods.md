@@ -75,7 +75,7 @@ Since 0.9.18 the helper that runs packages' code is confined by Windows while it
 * with no access to the clipboard or other programs' windows;
 * at low integrity, so it can write only its own work folder: not your files, the game's or Windows'.
 
-It can still read files, and it isn't cut off from the network. The patch log says what was applied, as `MSL sandbox: job limits on, low integrity on, Defender scan off`. Where Windows refuses one of the restrictions, patching goes on without it and the log says why.
+It can still read files, and it isn't cut off from the network. The patch log says what was applied, as `MSL sandbox: job limits on, low integrity on, Defender scan off`. If Windows won't run the helper at low integrity, patching stops and says why, and the game data isn't touched: set `"Sandbox": false` to run your packages without the sandbox. If only the job limits can't be set, patching goes on without them and the log says so.
 
 If a package needs more, set `"Sandbox": false` in [`msl-runtime.json`](#msl-runtimejson). If the helper reaches the memory cap, patching stops and says to raise `SandboxMemoryLimitMB`. With `"DefenderScan": true`, a package Defender flags stops patching, naming it, and the game data isn't touched.
 
