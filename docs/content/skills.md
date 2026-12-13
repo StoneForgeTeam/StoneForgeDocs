@@ -46,7 +46,7 @@ A skill's key must be a **string literal** in the `base(...)` call. StoneForge's
 | `ModSkill` | |
 |---|---|
 | `BasedOn` | The game skill it starts as (its id). |
-| `Cooldown`, `EnergyCost`, `Range` | Default: the game skill's. |
+| `Cooldown`, `EnergyCost`, `Range` | Set in the skill's constructor. `null` (the default) means the game skill's. Anyone can read them. |
 | `KeepGameEffect` | Whether the game skill's own effect happens too, after `OnCast` (default: no). |
 | `KeepGameConditions` | Whether the game skill's own conditions for use stay (default: no). Some game skills only work in some cases; a mod's effect usually shouldn't inherit that. |
 | `Set(SkillColumn..., value)` | A column of the skills table. |
