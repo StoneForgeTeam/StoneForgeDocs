@@ -36,7 +36,6 @@ EscMenu.AddButton(context, EscButton.Exit);
 | `AddButton(context, EscButton)`, `AddBefore(context, anchor, EscButton)`, `AddAfter(...)` | One of the game's buttons, back in, or moved if it's already there. |
 | `RemoveButton(context, EscButton)` | Takes one of the game's buttons out. Your own go by disposing their `MenuButton`. |
 | `ClearButtons(context)` | Empties the menu. |
-| `RestoreButtons(context)` | The menu as it was when the game started, with what every mod did while it loaded. |
 | `UndoChanges(context)` | Undoes just this mod's changes since it loaded: for a change a mod makes for a while. |
 
 An **anchor** is an `EscButton`, or a `MenuButton` that `EscMenu` gave back. Buttons aren't found by their text. Changes show at once, whether the menu is open or not, laid out and centred as the game lays it out. A mod switched off takes what it did with it.

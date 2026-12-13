@@ -45,7 +45,7 @@ public class MyMod : IStoneMod, ITickable
 
 Reading keys and the mouse: [Keyboard and mouse](input.md).
 
-Anything else can be ticked with `context.AddTickable(thing)` (and stopped with `RemoveTickable`). Items and buffs that implement `ITickable` are ticked once they're added.
+Anything else can be ticked with `context.AddTickable(thing)` (and stopped with `RemoveTickable`, which stops only your own). Items and buffs that implement `ITickable` are ticked once they're added.
 
 ## What the context has
 

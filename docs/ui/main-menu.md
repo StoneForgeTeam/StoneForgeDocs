@@ -73,7 +73,6 @@ MainMenu.AddAfter(context, VanillaButton.Credits, "More", () =>
 | `AddButton(context, VanillaButton)`, `AddBefore(context, anchor, VanillaButton)`, `AddAfter(...)` | One of the game's buttons, back in, or moved if it's already there. |
 | `RemoveButton(context, VanillaButton)` | Take one of the game's buttons out. |
 | `ClearButtons(context)` | Empty the menu: the game's buttons and every mod's added so far. |
-| `RestoreButtons(context)` | The menu as it was when the game started, with what every mod did while it loaded. |
 | `UndoChanges(context)` | Undo just this mod's changes since it loaded (other mods' stay): for a change a mod makes for a while. |
 
 An **anchor** is a `VanillaButton`, or a `MenuButton` that `MainMenu` gave back. Buttons aren't found by their text. If the anchor isn't in the menu, the new button goes above Exit (or last).
