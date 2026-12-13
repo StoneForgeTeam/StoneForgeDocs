@@ -2,6 +2,13 @@
 
 While you work on a mod, StoneForge can reload it as you save its files, without restarting the game or reloading your save (since 0.9.18).
 
+<video controls muted playsinline preload="metadata" poster="../assets/videos/hot-reload-demo.jpg" width="100%">
+  <source src="../assets/videos/hot-reload-demo.mp4" type="video/mp4">
+  <a href="../assets/videos/hot-reload-demo.mp4"><img src="../assets/videos/hot-reload-demo.jpg" alt="Hot reload demo"></a>
+</video>
+
+*In a running save, a mod's C# is edited five times: each save recolours or resizes one more character (the cat, the innkeeper, his wife, Verren, then the player), and the action log says it reloaded.*
+
 ## Turning it on
 
 Hot reload is off by default. Turn it on in `<Stoneshard>\dotnet\stoneforge.json`, making the file if it isn't there:
