@@ -48,7 +48,7 @@ On the game's **native branch** an object can't have code of its own. It's added
 | `Persistent`, `Visible` | Whether its instances stay from room to room (default no); are drawn (default yes). |
 | `ReplacesDraw` | Override to `true` for `OnDraw` to draw in place of the parent's Draw. |
 | `Create(x, y, depth)` | A new instance (its Create event has run when it's returned). |
-| `Instances`, `Owns(instance)` | Its instances now; whether an instance is one of its. |
+| `AllInstances`, `Owns(instance)` | Its instances now; whether an instance is one of its. |
 
 ## Events
 

@@ -28,7 +28,7 @@ Drawing outside a draw pass does nothing.
 | `Circle(x, y, radius, colour, outline, alpha)` | A circle, filled or its outline. |
 | `Triangle(x1, y1, x2, y2, x3, y3, colour, alpha)` | A filled triangle. |
 | `Line(x1, y1, x2, y2, colour, width, alpha)` | A line. |
-| `Sprite(sprite, x, y, ...)` | A game sprite (`Sprite.s_...`) or one of yours (`int`), scaled. |
+| `Sprite(sprite, x, y, frame, xscale, yscale, colour, alpha)` | A game sprite (`Sprite.s_...`) or one of yours (`int`): the same arguments for both. |
 | `SpritePart(...)` | Part of a sprite, as the game draws its health bars. |
 | `SpriteSliced(sprite, frame, x, y, w, h, cap)` | Stretched but for its ends (a button). |
 | `SpriteNineSlice(sprite, frame, x, y, w, h, borders)` | 9-sliced to any size (a window frame). |
