@@ -53,7 +53,7 @@ if (newest != null)
 | `All` | Every character folder, newest first. |
 | `Current`, `CurrentSave` | The folder and save of the game being played (`null` if never saved). |
 | `Get(name)` | A folder by name. |
-| `OnInfoSaving(context, (slot, info) => ...)` | Add values of your own to a folder's info as the game writes it, each time it saves. |
+| `OnInfoSaving(context, e => ...)` | Add values of your own to a folder's info (`e.Info`, for the folder `e.Slot`) as the game writes it, each time it saves. |
 | `SetTitle(context, slot => ...)` | Give folders a header of your own in the save menu (`null` keeps the game's). |
 
 `SaveSlot` has `Name`, `Number`, `Exists`, `Info` (`SlotInfo`: `CharacterName`, `IsPermadeath`, `IsPrologue`, `SavedAt`, and any value by name) and `Saves`. Each `SaveFile` has `Slot`, `Name`, `Kind` (`SaveKind.Manual`, `Auto` or `Exit`) and `Info` (`SaveInfo`: `CharacterName`, `LocationTitleKey`, `Avatar`, `SavedAt`, `IsValid`...).
@@ -61,8 +61,8 @@ if (newest != null)
 A mod's values in the save menu - here, how many saves were made with the mod on:
 
 ```csharp
-SaveSlots.OnInfoSaving(context, (slot, info) =>
-    info["example_saves"] = (slot.Info?["example_saves"] is { Kind: GmKind.Real } count ? count.AsInt : 0) + 1);
+SaveSlots.OnInfoSaving(context, e =>
+    e.Info["example_saves"] = (e.Slot.Info?["example_saves"] is { Kind: GmKind.Real } count ? count.AsInt : 0) + 1);
 
 SaveSlots.SetTitle(context, slot => slot.Info is { } info && info["example_saves"] is { Kind: GmKind.Real } count
     ? $"{info.CharacterName ?? "?"} - {count.AsInt} save(s) with Example Mod"

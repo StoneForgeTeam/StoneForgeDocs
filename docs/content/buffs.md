@@ -25,8 +25,7 @@ public class Shocked : ModBuff
 Add it in `Load` and apply it to any unit:
 
 ```csharp
-var shocked = new Shocked();
-context.Buffs.Add(shocked);
+var shocked = context.Buffs.Add(new Shocked());
 
 // later: on an enemy for 3 turns, put there by the player
 Effect? effect = context.Buffs.Apply(shocked, attack.Target, 3, attack.Attacker);

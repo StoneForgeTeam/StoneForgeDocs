@@ -29,14 +29,14 @@ Names are those of [`Items.Give`](../content/items.md#giving-and-querying): one 
 ```csharp
 Inventory.OnAdded(context, item => context.Log($"Picked up {item.Name} x{item.Stack}"));
 Inventory.OnRemoved(context, item => context.Log($"Lost {item.Name}"));
-Inventory.OnEquipped(context, (item, on) => context.Log($"{item.Name} {(on ? "on" : "off")}"));
+Inventory.OnEquipped(context, e => context.Log($"{e.Item.Name} {(e.Equipped ? "on" : "off")}"));
 ```
 
 | | |
 |---|---|
 | `OnAdded(context, item => ...)` | The player comes to carry an item: picked up, bought, taken from a chest, made, given. Not the items a game loads with. |
 | `OnRemoved(context, item => ...)` | An item stops being the player's: dropped, sold, put in a chest, used up, destroyed. An item used up is gone by then: only its `Slot` is left to compare. |
-| `OnEquipped(context, (item, on) => ...)` | The player puts an item on or takes it off. |
+| `OnEquipped(context, e => ...)` | The player puts an item on or takes it off: `e.Item`, and `e.Equipped` (true: put on). |
 
 The inventory is compared once a frame, after the game's done with it, so every way an item comes or goes counts. A game loaded starts afresh.
 
@@ -121,12 +121,12 @@ An item put in a closed one is saved in it as the game's save does, and goes in 
 ```csharp
 Containers.OnOpened(context, open => context.Log($"{open.Items().Count} items inside"));
 Containers.OnClosed(context, chest => context.Log($"Closed: {Containers.ContentsJson(chest)}"));
-Containers.OnItemAdded(context, (open, item) => context.Log($"Put {item.Name} in"));
+Containers.OnItemAdded(context, e => context.Log($"Put {e.Item.Name} in"));
 ```
 
 | | |
 |---|---|
 | `OnOpened(context, open => ...)` | A container has been opened: on the next frame, its items in its window (a chest's first time: its loot rolled). |
 | `OnClosed(context, container => ...)` | A container has been closed: its items are saved in it now. |
-| `OnItemAdded(context, (open, item) => ...)` | An item comes into an open container, put in by the player. Not the items it opens with. |
-| `OnItemRemoved(context, (open, item) => ...)` | An item leaves an open container: taken, or used up. Not its items as it closes. |
+| `OnItemAdded(context, e => ...)` | An item (`e.Item`) comes into an open container (`e.Container`), put in by the player. Not the items it opens with. |
+| `OnItemRemoved(context, e => ...)` | An item leaves an open container: taken, or used up. Not its items as it closes. |

@@ -4,10 +4,13 @@
 
 ```csharp
 EscMenu.AddButton(context, "Mod Options", window.Open);            // above the exit
-EscMenu.AddAfter(context, EscButton.Resume, "Quick Save", () => SaveData.Save());
+var quickSave = EscMenu.AddAfter(context, EscButton.Resume, "Quick Save", () => SaveData.Save());
+EscMenu.AddAfter(context, quickSave, "Quick Load", QuickLoad);     // below your own
 ```
 
-`EscMenu.AddButton(context, () => text, onClick)` takes its text as a function, so it follows the game's language (see [Localization](../core/localization.md)).
+Each of your buttons comes back as a [`MenuButton`](main-menu.md#reference), as in the main menu: anchor other buttons on it, set its `Text`, or dispose it to take it out.
+
+`AddButton`, `AddBefore` and `AddAfter` take their text as a function too (`() => text`), so it follows the game's language (see [Localization](../core/localization.md)).
 
 StoneForge adds its own **Report a bug** button: see [Bug reports](../getting-started/bug-reports.md).
 
@@ -28,12 +31,12 @@ EscMenu.AddButton(context, EscButton.Exit);
 
 | `EscMenu` | |
 |---|---|
-| `AddButton(context, text, onClick)` | Your button, above the exit (Save and Exit, or Exit), or last. |
-| `AddBefore(context, anchor, text, onClick)`, `AddAfter(...)` | Just above or below a button. |
+| `AddButton(context, text, onClick)` | Your button, above the exit (Save and Exit, or Exit), or last. Returns its `MenuButton`. |
+| `AddBefore(context, anchor, text, onClick)`, `AddAfter(...)` | Just above or below a button. Returns its `MenuButton`. |
 | `AddButton(context, EscButton)`, `AddBefore(context, anchor, EscButton)`, `AddAfter(...)` | One of the game's buttons, back in, or moved if it's already there. |
-| `RemoveButton(context, EscButton)`, `RemoveButton(context, name)` | Takes a button out. A named button that isn't there yet (another mod's, added later) goes when it comes. |
+| `RemoveButton(context, EscButton)` | Takes one of the game's buttons out. Your own go by disposing their `MenuButton`. |
 | `ClearButtons(context)` | Empties the menu. |
 | `RestoreButtons(context)` | The menu as it was when the game started, with what every mod did while it loaded. |
 | `UndoChanges(context)` | Undoes just this mod's changes since it loaded: for a change a mod makes for a while. |
 
-An **anchor** or name is an `EscButton`, its name (`"SaveAndExit"`, `"Save and Exit"`), the text shown on a button, or the text of a button a mod added. Case doesn't matter. Changes show at once, whether the menu is open or not, laid out and centred as the game lays it out. A mod switched off takes what it did with it.
+An **anchor** is an `EscButton`, or a `MenuButton` that `EscMenu` gave back. Buttons aren't found by their text. Changes show at once, whether the menu is open or not, laid out and centred as the game lays it out. A mod switched off takes what it did with it.

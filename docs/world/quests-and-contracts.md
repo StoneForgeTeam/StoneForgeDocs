@@ -24,9 +24,9 @@ CustomQuest bounty = context.Quests.Add(definition);
 // Start it from a dialogue, a menu or an event, once a game is loaded.
 bounty.Start();
 
-Units.OnDied(context, (unit, killer) =>
+Units.OnDied(context, e =>
 {
-    if (bounty.IsStarted && Units.IsPlayer(killer))
+    if (bounty.IsStarted && Units.IsPlayer(e.Killer))
         bounty.Advance("hunt");
 });
 ```

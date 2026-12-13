@@ -76,9 +76,9 @@ Don't destroy a unit without its Destroy event yourself: effects left pointing a
 
 ```csharp
 Units.OnSpawned(context, unit => context.Log($"{ActionsLog.NameOf(unit)} appears"));
-Units.OnDied(context, (unit, killer) =>
+Units.OnDied(context, e =>
 {
-    if (Units.IsPlayer(killer))
+    if (Units.IsPlayer(e.Killer))
         Player.GiveXp(10);
 });
 ```
@@ -86,7 +86,7 @@ Units.OnDied(context, (unit, killer) =>
 | | |
 |---|---|
 | `Units.OnSpawned(context, unit => ...)` | A unit comes into play (summoned, spawned, made by a mod with `Create`), on the frame after it's made and set up. Not the units a place has as it loads, nor those a room is built with. |
-| `Units.OnDied(context, (unit, killer) => ...)` | A unit dies (its health gone), before it's destroyed, its loot dropped and its corpse left, so it can still be read. `killer` is its last attacker: the player or another unit; none if nobody. |
+| `Units.OnDied(context, e => ...)` | A unit (`e.Unit`) dies (its health gone), before it's destroyed, its loot dropped and its corpse left, so it can still be read. `e.Killer` is its last attacker: the player or another unit; none if nobody. |
 
 ## Turns
 
@@ -112,7 +112,7 @@ foreach (Instance door in Doors.All())
     if (Doors.IsLocked(door))
         Doors.SetOpen(door, true);   // unlocks it, and opens it as the game does
 
-Doors.OnChanged(context, (door, open) => context.Log(open ? "A door opens" : "A door closes"));
+Doors.OnChanged(context, e => context.Log(e.Opening ? "A door opens" : "A door closes"));
 ```
 
 | `Doors` | |
@@ -121,7 +121,7 @@ Doors.OnChanged(context, (door, open) => context.Log(open ? "A door opens" : "A 
 | `IsDoor(instance)` | Whether an instance is a door. |
 | `IsOpen(door)`, `IsLocked(door)` | Whether it's open (or opening); whether it's locked. |
 | `SetOpen(door, open, unlock)` | Opens or closes it as the game does: its animation, sound and the noise units nearby hear, its collision following. Opening a locked door unlocks it, unless `unlock` is false (then it stays shut). |
-| `OnChanged(context, (door, open) => ...)` | A door starts opening or closing, whoever does it: the player, an NPC or enemy going through, the game's scripts, a mod. |
+| `OnChanged(context, e => ...)` | A door (`e.Door`) starts opening (`e.Opening`) or closing, whoever does it: the player, an NPC or enemy going through, the game's scripts, a mod. |
 
 ## Exits
 

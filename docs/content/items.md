@@ -49,8 +49,7 @@ public class ExampleBlade : DrifterSword
 Add it in `Load`, and give it to the player:
 
 ```csharp
-var blade = new ExampleBlade();
-context.Items.Add(blade);
+var blade = context.Items.Add(new ExampleBlade());   // Add returns the item
 // later, in game:
 context.Items.Give(blade);
 ```
@@ -145,7 +144,7 @@ A consumable's key must be a **string literal** in the `base(...)` call. StoneFo
 
 | `context.Items` | |
 |---|---|
-| `Add(item)`, `Add(consumable)` | Register (in `Load`). |
+| `Add(item)`, `Add(consumable)` | Register (in `Load`). Returns what it added. |
 | `Give(item, quality, durabilityPercent)` | Give a mod's weapon or armour. False if there's no player or no room (a weapon that doesn't fit is dropped at the player's feet). |
 | `Give(consumable, count)` | Give some of a consumable, stacked. |
 | `Give(name, ...)` | Give a game item by name (`"Drifter Sword"`), a mod's by id (`"othermod:Blade"`), or another game item by its `o_inv_` object name less `o_inv_` (`"wine"`). |

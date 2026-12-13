@@ -4,8 +4,15 @@
 
 ```csharp
 MainMenu.AddButton(context, "My Mod", window.Open);                   // above Exit
-MainMenu.AddAfter(context, VanillaButton.Play, "Multiplayer", lobby.Open);
-MainMenu.AddBefore(context, "Credits", "Patch Notes", notes.Open);   // by name or text
+var multiplayer = MainMenu.AddAfter(context, VanillaButton.Play, "Multiplayer", lobby.Open);
+MainMenu.AddAfter(context, multiplayer, "Patch Notes", notes.Open);  // below your own
+```
+
+Each of your buttons comes back as a `MenuButton`. Keep it to put other buttons before or after it, to change its text, or to take it out:
+
+```csharp
+multiplayer.Text = "Multiplayer (3 online)";   // shows at once
+multiplayer.Dispose();                         // takes it out
 ```
 
 A button's text can be a function, so it follows the game's language (see [Localization](../core/localization.md)):
@@ -15,7 +22,7 @@ MainMenu.AddButton(context, () => context.Localization.Get("menu.options"), wind
 MainMenu.AddAfter(context, VanillaButton.Play, () => context.Localization.Get("menu.multiplayer"), lobby.Open);
 ```
 
-`AddButton`, and `AddBefore` / `AddAfter` with a `VanillaButton`, take one.
+`AddButton`, `AddBefore` and `AddAfter` all take one. Setting `Text` afterwards fixes the text: the button stops following the translations.
 
 ## The game's buttons
 
@@ -29,8 +36,9 @@ Each does in your menu what it does in the game's - greyed out as the game's is 
 
 ```csharp
 MainMenu.RemoveButton(context, VanillaButton.Credits);
-MainMenu.RemoveButton(context, "Other Mod's Button");   // by its text
 ```
+
+Your own buttons are taken out by disposing their `MenuButton`.
 
 ## Building a menu of your own
 
@@ -59,15 +67,20 @@ MainMenu.AddAfter(context, VanillaButton.Credits, "More", () =>
 
 | `MainMenu` | |
 |---|---|
-| `AddButton(context, text, onClick)` | Your button, above Exit (or last). |
-| `AddBefore(context, anchor, text, onClick)` | Just above a button. |
-| `AddAfter(context, anchor, text, onClick)` | Just below a button. |
+| `AddButton(context, text, onClick)` | Your button, above Exit (or last). Returns its `MenuButton`. |
+| `AddBefore(context, anchor, text, onClick)` | Just above a button. Returns its `MenuButton`. |
+| `AddAfter(context, anchor, text, onClick)` | Just below a button. Returns its `MenuButton`. |
 | `AddButton(context, VanillaButton)`, `AddBefore(context, anchor, VanillaButton)`, `AddAfter(...)` | One of the game's buttons, back in, or moved if it's already there. |
-| `RemoveButton(context, VanillaButton)`, `RemoveButton(context, name)` | Take a button out. A named button that isn't there yet (another mod's, added later) goes when it comes. |
+| `RemoveButton(context, VanillaButton)` | Take one of the game's buttons out. |
 | `ClearButtons(context)` | Empty the menu: the game's buttons and every mod's added so far. |
 | `RestoreButtons(context)` | The menu as it was when the game started, with what every mod did while it loaded. |
 | `UndoChanges(context)` | Undo just this mod's changes since it loaded (other mods' stay): for a change a mod makes for a while. |
 
-An **anchor** is a `VanillaButton`, or a button's name: the game button's name (`"Play"` or `"Start"`, `"Settings"`, `"Credits"`, `"Exit"`), the text shown on any button (in the game's language), or the text of a button a mod added. Case doesn't matter. If the anchor isn't in the menu, the new button goes above Exit (or last).
+An **anchor** is a `VanillaButton`, or a `MenuButton` that `MainMenu` gave back. Buttons aren't found by their text. If the anchor isn't in the menu, the new button goes above Exit (or last).
+
+| `MenuButton` | |
+|---|---|
+| `Text` | The text shown on it. Setting it shows the new text at once; a button added with translated text then keeps this text. |
+| `Dispose()` | Takes it out of the menu. Doing it again does nothing. |
 
 The menu is laid out from every loaded mod's calls in the order they were made (mods load in folder order), and shows a change at once. A mod switched off takes what it did with it: its buttons go, and what it cleared comes back.

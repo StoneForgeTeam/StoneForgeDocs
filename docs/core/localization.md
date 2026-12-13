@@ -83,7 +83,7 @@ MainMenu.AddButton(context, () => context.Localization.Get("settings.title"), Op
 
 A binding holds its target weakly: don't capture the target in the callback (use the parameter). Callbacks run on the game thread and go with the mod.
 
-`MainMenu.AddButton`, `AddBefore`, `AddAfter` and `EscMenu.AddButton` take their text as a function, too, so it follows the language.
+`MainMenu` and `EscMenu`'s `AddButton`, `AddBefore` and `AddAfter` take their text as a function, too, so it follows the language. Setting the returned button's `Text` fixes it to that text instead.
 
 ## Settings
 

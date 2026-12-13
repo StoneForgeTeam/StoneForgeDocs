@@ -5,7 +5,7 @@ Hooks run your C# around the game's own GML: before it (and optionally instead o
 - **Script hooks**: a GML script or function, whenever anything calls it.
 - **Event hooks**: an object's event (Create, Step, Draw, an alarm, a user event...), whenever it runs for any instance of that object.
 
-Both are taken back automatically when your mod is switched off.
+Both are taken back automatically when your mod is switched off. Each hook also returns an `IDisposable`: dispose it to take back just that one (see [Undoing a registration](../core/events.md#undoing-a-registration)).
 
 ## Script hooks
 

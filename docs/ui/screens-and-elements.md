@@ -10,7 +10,7 @@ A mod's UI is built from elements - panels, labels, buttons, sliders, your own -
 | `InGame` | While a game is played. |
 | `Always` | Everywhere: the main menu, the game, its loading and menus. |
 | `Hud` | While a game is played, with the game's HUD: see [Layers](#layers). |
-| `When(() => condition, layer)` | While your condition says so (asked each frame), on a layer (default `UILayer.Gui`). |
+| `When(() => condition, layer)` | While your condition says so (asked each frame), on a layer (default `UILayer.Gui`). The `UIScreen` it returns can be disposed to take it away. |
 
 ```csharp
 var panel = context.UI.MainMenu.Add(new ExamplePanel());

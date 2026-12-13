@@ -24,8 +24,7 @@ public class Marker : GameObject
 ```
 
 ```csharp
-var marker = new Marker();
-context.Objects.Add(marker);
+var marker = context.Objects.Add(new Marker());
 
 // later, in game:
 Instance made = marker.Create(x, y, depth: 0);

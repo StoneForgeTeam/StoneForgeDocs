@@ -11,7 +11,7 @@ ContextMenus.Add(context, "Inspect",
     hover: "Look this one over.");
 ```
 
-`appliesTo` is asked as each menu opens, with what it's for; `onClick` runs on that instance when the option is clicked. Then the menu closes, as for the game's own options.
+`appliesTo` is asked as each menu opens, with what it's for; `onClick` runs on that instance when the option is clicked. Then the menu closes, as for the game's own options. `Add` returns an `IDisposable`: dispose it to take the option out.
 
 ## Changing a menu as it opens
 

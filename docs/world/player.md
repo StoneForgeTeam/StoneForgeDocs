@@ -60,7 +60,7 @@ Player.OnLevelUp(context, level => context.Log($"Level {level}!"));
 if (Quests.IsCompleted("BlackTablet"))
     context.Log("The tablet's been dealt with");
 Quests.OnCompleted(context, quest => context.Log($"Done: {quest}"));
-Quests.OnProgress(context, (quest, task, value) => context.Log($"{quest}: {task} is {value}"));
+Quests.OnProgress(context, e => context.Log($"{e.Quest}: {e.Key} is {e.Value}"));
 ```
 
 | `Quests` | |
@@ -68,7 +68,7 @@ Quests.OnProgress(context, (quest, task, value) => context.Log($"{quest}: {task}
 | `Get(quest)` | A quest's data (the game's, live), by its id (`"BlackTablet"`); `null` if there's none. |
 | `IsStarted(quest)`, `IsCompleted(quest)`, `IsFailed(quest)` | Where it is. |
 | `OnStarted(context, quest => ...)` | A quest starts. |
-| `OnProgress(context, (quest, task, value) => ...)` | One of a quest's tasks moves on: its count now, or `-1` done, `-2` failed. |
+| `OnProgress(context, e => ...)` | One of a quest's tasks moves on: `e.Quest`, the task's `e.Key`, and `e.Value`, its count now, or `-1` done, `-2` failed. |
 | `OnCompleted(context, quest => ...)`, `OnFailed(context, quest => ...)` | A quest is done; has failed. |
 
 They run only when something changed, not for every call that would.

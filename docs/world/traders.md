@@ -13,7 +13,7 @@ public void Load(ModContext context)
     context.Traders.Sell("wine", count: 3);
 
     context.Traders.OnPrices(t => t.SellingPrices *= 0.9);    // everything 10% cheaper
-    context.Traders.OnBought((t, item, price) => context.Log($"Bought from {t.Name} for {price}"));
+    context.Traders.OnBought(e => context.Log($"Bought from {e.Trader.Name} for {e.Price}"));
 }
 ```
 
@@ -38,16 +38,16 @@ The game works both out again every time the window opens, from the settlement, 
 
 ## What a trader buys
 
-`Buys` decides whether a trader will buy an item from the player. Return true or false, or null to leave it to the game. By default a trader buys what its trade covers: its categories, tiers and quality.
+`Buys` decides whether a trader will buy an item from the player. It's passed a `TradeOffer`: its `Trader` and `Item`. Return true or false, or null to leave it to the game. By default a trader buys what its trade covers: its categories, tiers and quality.
 
 ```csharp
 // The Osbrook smith buys anything the player offers; everyone else as the game decides.
-context.Traders.Buys((t, item) => t.IdName == "osbrook_smith" ? true : null);
+context.Traders.Buys(offer => offer.Trader.IdName == "osbrook_smith" ? true : null);
 ```
 
 ## Trades
 
-`OnBought` and `OnSold` run as the player buys an item from a trader or sells one to them. Each passes the trader, the item, and the gold that changed hands. A trade the game refuses, for example for lack of gold, isn't reported.
+`OnBought` and `OnSold` run as the player buys an item from a trader or sells one to them. Each passes a `TradeEvent`: its `Trader`, its `Item`, and its `Price`, the gold that changed hands. A trade the game refuses, for example for lack of gold, isn't reported.
 
 ## The trader and its window
 
@@ -64,6 +64,6 @@ context.Traders.Buys((t, item) => t.IdName == "osbrook_smith" ? true : null);
 | `Open` | The trader whose window is open (null: none). |
 | `Of(npc)` | An NPC as a trader. |
 | `OpenTrade(npc)`, `CloseTrade()` | Opens trading with an NPC, as its Trade option does; closes the window, as its close button does. |
-| `Sell(...)`, `OnPrices`, `Buys`, `OnBought`, `OnSold` | As above. Each goes with your mod. |
+| `Sell(...)`, `OnPrices`, `Buys`, `OnBought`, `OnSold` | As above. Each goes with your mod, and returns an `IDisposable` that removes just that one. |
 
 A mod's NPC (`ModNpc`) trades like a village peasant: it sells what you `Sell` it and buys what peasants buy. Open trading from your dialogue with `OpenTrade(npc)`.

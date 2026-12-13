@@ -44,7 +44,7 @@ A conversation is a set of **nodes** (what the NPC says), each with **choices** 
 | `Key`, `StartNode` | Given to the constructor. Its ID is the mod's: `mymod:smith_work`. |
 | `Nodes` | Its nodes: up to 128, each with up to 32 choices. Loops are fine. |
 | `MaximumDistance` | How far the speaker can be: two cells by default; `null` for no limit. |
-| `OnClosed` | Runs once as it closes, with why (`DialogueCloseReason`: `Completed`, `Cancelled`, `SpeakerUnavailable`, `RoomChanged`, `CallbackFailed`). Not when the mod unloads (`ModUnloaded` is never passed to it). |
+| `OnClosed` | Runs once as it closes, with the conversation. Why it closed is its `CloseReason` (`DialogueCloseReason`: `Completed`, `Cancelled`, `SpeakerUnavailable`, `RoomChanged`, `CallbackFailed`). Not when the mod unloads (it never runs with `ModUnloaded`). |
 
 | `DialogueNode` | |
 |---|---|
@@ -67,7 +67,7 @@ The definition is checked as it's registered. Duplicate keys, a missing start no
 | `RegisteredDialogue` | |
 |---|---|
 | `Start(npc, node)` | Opens it with an NPC, at its start node or another. The conversation; `null` if a window or conversation is already open, there's no player or speaker, or the speaker is too far. |
-| `AddTopic(appliesTo, text, startNode)` | A topic in the Talk menu of every NPC `appliesTo` matches. `startNode` picks where it starts, by NPC. |
+| `AddTopic(appliesTo, text, startNode)` | A topic in the Talk menu of every NPC `appliesTo` matches. `startNode` picks where it starts, by NPC. Dispose what it returns to take the topic out. |
 | `AddTopic(appliesTo, text, position, startNode)` | The same, in a slot of the menu (from 1). Past the last, it goes at the end. |
 
 Choosing the topic opens the conversation in the same window. Finishing or closing it goes back to the NPC's own topics. Match NPCs by their `id_name`: their instance IDs change from room to room and save to save.
