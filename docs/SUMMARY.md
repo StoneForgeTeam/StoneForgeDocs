@@ -58,6 +58,7 @@
 
 * [The player](world/player.md)
 * [Units and turns](world/units.md)
+* [Enemies and NPCs](world/unit-types.md)
 * [Time and the world map](world/time-and-map.md)
 * [Rooms and saves](world/rooms-and-saves.md)
 * [Locations and ground items](world/locations-and-items.md)
