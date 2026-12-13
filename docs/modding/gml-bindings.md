@@ -1,4 +1,4 @@
-# Mod-owned GML and generated C# bindings (0.1.0)
+# Mod-owned GML and generated C# bindings
 
 {% hint style="warning" %}
 **GML works only on the VM modbranch.** On the game's native branch its GML is compiled into the exe, and nothing can be added: a mod with a `GML` folder isn't loaded there, and its page in the Mods window says why. See [Native and VM branches](../getting-started/game-branches.md).

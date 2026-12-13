@@ -4,7 +4,7 @@
 
 Prefer `context.Items.Add(item)`, `context.Buffs.Add(buff)` and `context.Skills.Add(skill)` in `Load(ModContext context)`. The owning context is supplied automatically. Use `context.Items.Give(item)` and `context.Buffs.Apply(buff, target, turns)` for operations. Inside item, consumable, buff and skill subclasses, use the inherited `Context` property, for example `Context.Buffs.Apply(buff, target, 3)`.
 
-This allows your mod to use namespaces such as `MyMod.Items`, `MyMod.Buffs` and `MyMod.Skills` without qualifying the StoneForge static classes. The old static APIs continue working. Registration, duplicate checks and unload cleanup share their existing implementations; content keys remain game-wide and must still be unique. Item queries and buff operations are not restricted to content owned by the context.
+This allows your mod to use namespaces such as `MyMod.Items`, `MyMod.Buffs` and `MyMod.Skills` without qualifying the StoneForge static classes. The static classes (`Items.Add(context, item)`) do the same. Registration, duplicate checks and unload cleanup share their existing implementations; content keys remain game-wide and must still be unique. Item queries and buff operations are not restricted to content owned by the context.
 
 ## Instances, handles and assets
 

@@ -23,7 +23,7 @@ int music = context.LoadSound("theme.ogg");                      // an OGG strea
 int click = context.Assets.Sound("click");                       // Assets\Sounds\click.ogg
 ```
 
-`LoadSprite` and `LoadSound` take a path; `Assets.Sound(name)` takes a sound in `Assets\Sounds` by its name, loaded the first time it's asked for. All return `-1` if the file is missing or can't be loaded. Play a sound with the game's audio functions: `Game.CallBuiltin("audio_play_sound", click, 1, false)`.
+`LoadSprite` and `LoadSound` take a path; `Assets.Sound(name)` takes a sound in `Assets\Sounds` by its name, loaded the first time it's asked for. All return `-1` if the file is missing or can't be loaded. A path outside the mod's `Assets` folder throws. Play a sound with the game's audio functions: `Game.CallBuiltin("audio_play_sound", click, 1, false)`.
 
 Loading the same sprite again (the same path, frames and origin) gives the same sprite. It's retired when the mod unloads - don't delete it yourself - and when the mod loads again, its ID is reused with the picture read from the file again. So an edited picture shows in what already holds the sprite, such as an item lying on the ground.
 

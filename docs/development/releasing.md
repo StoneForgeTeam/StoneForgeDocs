@@ -1,36 +1,36 @@
 # Releasing
 
-Pushing a version tag such as `v0.2.0` to the StoneForge repository runs the [Release workflow](https://github.com/StoneForgeTeam/StoneForge/blob/main/.github/workflows/release.yml). It:
+Pushing a version tag such as `v1.1.0` to the StoneForge repository runs the [Release workflow](https://github.com/StoneForgeTeam/StoneForge/blob/main/.github/workflows/release.yml). It:
 
 1. checks the tag matches `Version` in `Directory.Build.props`,
 2. builds and packages StoneForge with `build\Package.ps1`,
 3. runs `StoneForge.Tests` and `StoneForge.Patcher.Tests`,
 4. publishes a GitHub release named `StoneForge <version>` with `StoneForge-<version>.zip` attached. The release notes come from that version's section of `CHANGELOG.md`.
 
-A version with a suffix, such as `0.2.0-beta.1`, is published as a pre-release.
+A version with a suffix, such as `1.1.0-beta.1`, is published as a pre-release.
 
 ## Making a release
 
 1. Set `<Version>` in `Directory.Build.props` to the new version.
-2. Add a section to `CHANGELOG.md` headed `## <version>`, for example `## 0.2.0 — Skill trees`. Everything under it, up to the next `## ` heading, becomes the release notes.
+2. Add a section to `CHANGELOG.md` headed `## <version>`, for example `## 1.1.0 — Skill trees`. Everything under it, up to the next `## ` heading, becomes the release notes.
 3. Merge those changes to `main`.
 4. Tag the merged commit on `main` and push the tag:
 
    ```powershell
    git fetch origin
-   git tag v0.2.0 origin/main
-   git push origin v0.2.0
+   git tag v1.1.0 origin/main
+   git push origin v1.1.0
    ```
 
    The workflow runs from the tagged commit, so a tag on a commit from before the workflow existed starts nothing.
 
-Follow the run under the repository's **Actions** tab. It stays **Queued** until the release runner is online; a queued job waits up to 24 hours. If the run fails, fix the problem and use **Re-run jobs**. If the fix needed a new commit, merge it and move the tag to it:
+Follow the run under the repository's **Actions** tab. It stays **Queued** until the release runner is online; a queued job waits up to 24 hours. If the run fails, fix the problem and use **Re-run jobs**. If the fix needed a new commit, merge it and move the tag to it. Only do this for a release that failed before it was published: once players can have it, the updater may already have installed it, so publish the fix as a new version (1.1.1) instead.
 
 ```powershell
 git fetch origin
-git tag -f v0.2.0 origin/main
-git push origin :refs/tags/v0.2.0
-git push origin v0.2.0
+git tag -f v1.1.0 origin/main
+git push origin :refs/tags/v1.1.0
+git push origin v1.1.0
 ```
 
 ## Builds of main: main-latest

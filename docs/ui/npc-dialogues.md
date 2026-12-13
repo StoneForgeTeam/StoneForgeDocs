@@ -44,7 +44,7 @@ A conversation is a set of **nodes** (what the NPC says), each with **choices** 
 | `Key`, `StartNode` | Given to the constructor. Its ID is the mod's: `mymod:smith_work`. |
 | `Nodes` | Its nodes: up to 128, each with up to 32 choices. Loops are fine. |
 | `MaximumDistance` | How far the speaker can be: two cells by default; `null` for no limit. |
-| `OnClosed` | Runs once as it closes, with why (`DialogueCloseReason`: `Completed`, `Cancelled`, `SpeakerUnavailable`, `RoomChanged`, `ModUnloaded`, `CallbackFailed`). Not when the mod unloads. |
+| `OnClosed` | Runs once as it closes, with why (`DialogueCloseReason`: `Completed`, `Cancelled`, `SpeakerUnavailable`, `RoomChanged`, `CallbackFailed`). Not when the mod unloads (`ModUnloaded` is never passed to it). |
 
 | `DialogueNode` | |
 |---|---|
