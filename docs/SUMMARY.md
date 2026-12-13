@@ -10,11 +10,13 @@
 * [Bug reports](getting-started/bug-reports.md)
 * [Save backups](getting-started/save-backups.md)
 * [Writing a mod](modding/writing-a-mod.md)
+* [Hot reload](modding/hot-reload.md)
 
 ## Core concepts
 
 * [The mod context](core/mod-context.md)
 * [Settings](core/settings.md)
+* [Permissions and trusted mods](core/permissions.md)
 * [Keyboard and mouse](core/input.md)
 * [Game events](core/events.md)
 * [Using other mods](core/other-mods.md)
@@ -33,6 +35,7 @@
 
 ## Content
 
+* [Assets: sprites, sounds and fonts](content/assets.md)
 * [Items](content/items.md)
 * [Buffs and debuffs](content/buffs.md)
 * [Skills](content/skills.md)

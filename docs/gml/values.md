@@ -61,7 +61,7 @@ hero["kit"] = numbers;
 | `Push`, `Insert`, `Delete`, `ToArray()`, `foreach` | `Names`, `Count` |
 | `GmArray.Create(length, fill)`, `GmArray.From(values)` | `GmStruct.Create()` |
 
-**Lifetime.** While C# holds a `GmArray` or `GmStruct`, it's kept alive for GameMaker's garbage collector. `Dispose` it (or `using`) to let go at once; otherwise it's let go of once C# no longer refers to it.
+**Lifetime.** While C# holds a `GmArray` or `GmStruct`, it's kept alive for GameMaker's garbage collector. `Dispose` it (or `using`) to let go at once; otherwise it's let go of once C# no longer refers to it. Passing one back to the game after it's been let go of throws a `GameCallException` naming the lost reference: the game is never handed it as `undefined`.
 
 ## The game's maps and lists: DsMap, DsList
 
@@ -84,7 +84,7 @@ mine.Destroy();                                   // destroys the nested list to
 | `this[key]` / `this[index]` | A value. Setting one replaces it (a nested map or list there is destroyed first). |
 | `Has`, `Get(key, fallback)`, `Remove`, `Keys`, `Count` | Map lookups (`DsMap`). |
 | `Add`, `RemoveAt`, `Clear`, `Count` | List editing (`DsList`). |
-| `GetMap`, `GetList`, `IsMap`, `IsList` | Nested maps and lists. |
+| `GetMap`, `GetList`, `IsMap`, `IsList` | Nested maps and lists. A key or slot still marked as a map or list whose map or list the game has destroyed counts as neither, and setting it makes a new one. |
 | `AddMap`, `AddList` | Nest one: the outer one owns it from then on, destroys it with itself, and writes it into JSON as an object or array. |
 | `AssignFrom(source)` | Make it a copy of another, in place: everything holding it sees the new contents. |
 | `ToJson()`, `ToJsonNode()`, `FromJson(json)` | As the game writes and reads them (`json_encode` / `json_decode`). |

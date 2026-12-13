@@ -23,7 +23,7 @@ Drawing outside a draw pass does nothing.
 | `Text(x, y, text, colour, halign, valign, alpha)` | Text as the game draws it, with a shadow. `TextWidth(text)`. |
 | `Text(x, y, text, colour, halign, valign, font, alpha)` | In one of the game's fonts: `GameFont.Default` (names, descriptions, the log) or `GameFont.Digits` (numbers on bars, buttons' text). |
 | `PlainText(x, y, text, colour, halign, valign, shadow)` | Text in the font being drawn with, not the GUI's: a name over a unit in the world, say. |
-| `TextWrapped(x, y, text, width, colour)` | Wrapped at a width. `TextHeight(text, width)`. |
+| `TextWrapped(x, y, text, width, colour)` | Wrapped at a width. `TextHeight(text, width)`. In Chinese and Japanese, wrapped as the game wraps its own hover texts: between characters, never starting a line with closing punctuation or splitting a number. |
 | `Rectangle(x1, y1, x2, y2, colour, alpha, outline)` | A filled rectangle, or its outline. |
 | `Circle(x, y, radius, colour, outline, alpha)` | A circle, filled or its outline. |
 | `Triangle(x1, y1, x2, y2, x3, y3, colour, alpha)` | A filled triangle. |

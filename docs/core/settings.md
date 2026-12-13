@@ -10,6 +10,7 @@ public void Load(ModContext context)
     chance.Format = value => $"{value:0}%";
     var side = context.Settings.Choice("notesSide", "Notepad side", new[] { "Left", "Right" });
     var greeting = context.Settings.Text("greeting", "Greeting", "Hello from C#!", maxLength: 40);
+    var port = context.Settings.Number("port", "Port", 7777, min: 1, max: 65535);
 
     if (sparks.Value) { }                        // read it whenever it's needed
     chance.Changed += value => context.Log($"Now {value}%");   // or follow its changes
@@ -23,6 +24,7 @@ public void Load(ModContext context)
 | `Slider(key, label, default, min, max, step, tooltip)` | A slider (`step` 0: any value); `Format` sets how the value is shown | `double` |
 | `Choice(key, label, options, defaultIndex, tooltip)` | A dropdown; `Selected` is the chosen text | `int`, the option's index |
 | `Text(key, label, default, maxLength, tooltip)` | A text box | `string` |
+| `Number(key, label, default, min, max, tooltip)` | A text box taking digits only, kept between `min` and `max`: for values typed exactly, like a port | `int` |
 
 Every setting has `Value` (setting it saves it and raises `Changed`), `Default`, `Reset()`, `Label`, `Tooltip` and `Visible` (a hidden setting is saved but not shown). `context.Settings.All` lists them, and `ResetAll()` resets them all.
 

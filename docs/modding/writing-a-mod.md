@@ -28,7 +28,8 @@ A mod is a folder in `Stoneshard\mods`: its `mod.json`, its C# source (`*.cs`, i
 | `after` | optional | Mods to load after, if they're there. |
 | `github` | optional | The mod's GitHub repository (`"YourAccount/YourMod"`, or its URL), for [bug reports](../getting-started/bug-reports.md) from the Esc menu. |
 | `contributors` | optional | Steam accounts (as strings: account IDs or SteamID64s) that can use the mod's dev tools, such as the [dialogue editor](../ui/npc-dialogues.md#the-in-game-dialogue-editor). `context.IsContributor` checks the current one. |
-| `trusted` | optional | `true` asks for full access: its own DLLs, the whole of .NET and no sandbox. It runs only once the player allows it in the Mods window. See [Trusted mods](../core/mod-context.md#trusted-mods). |
+| `permissions` | optional | Ways out of the sandbox it needs: `"network"`, `"clipboard"`, `"browser"`. It runs only once the player allows it in the Mods window. See [Permissions](../core/permissions.md). |
+| `trusted` | optional | `true` asks for full access: its own DLLs, the whole of .NET and no sandbox. It runs only once the player allows it in the Mods window. See [Trusted mods](../core/permissions.md#trusted-mods). |
 
 ### Mods in development: "latest"
 
@@ -63,7 +64,7 @@ Stoneshard\mods\MyMod  mod.json
   MyMod.csproj
   MyMod.cs
   Items\...
-  Assets\         pictures and sounds (icon.png for the Mods window)
+  Assets\         pictures, sounds and fonts (icon.png for the Mods window): see Assets
   GML\            optional: GML functions of your own
 ```
 
@@ -138,6 +139,10 @@ public class Tonic : Wine
 | in the game's data | `examplemod__tonic`: its objects (`o_inv_examplemod__tonic`), table rows and saves. |
 
 A mod's ID has no `__` and keys don't start with `_`, so no two mods' content can ever get the same name in the game. Keys (and the mod's ID) are what saves refer to: changing them loses that content from existing saves.
+
+## Trying changes
+
+With [hot reload](hot-reload.md) on, saving a file reloads the mod in the running game: no restart, and no reloading your save.
 
 ## Next steps
 

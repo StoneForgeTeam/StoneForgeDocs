@@ -18,6 +18,16 @@ The first time any mod's handler throws in a game, StoneForge:
 
 It asks once a game.
 
+## Saves made with mods you don't have
+
+Every save keeps which mods it was made with: C# mods and MSL packages, with their versions (since 0.9.18). When you load a save made with a mod that isn't running now - removed, switched off, or failed to load - StoneForge:
+
+1. keeps the save as a `missing-mods_...` backup, never deleted with the others;
+2. logs each missing mod, with how many of its things are in the save;
+3. asks whether to go back to the main menu **without saving**. Saving without the mod can lose its items and the rest for good.
+
+Answer no to play on regardless. A mod at another version than the save's is only noted in the log and the action log. Saves made before StoneForge kept this have nothing to compare, and nothing is said.
+
 ## Restoring a backup
 
 1. Close the game.

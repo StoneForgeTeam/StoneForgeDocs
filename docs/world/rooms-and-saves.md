@@ -118,6 +118,25 @@ SaveData.OnSaving(context, save => SaveData.ModData(context)["saved_at"] = Time.
 
 The world map's fog and paper are written into the save data only as the game saves. Call `WorldMap.Save()` before handing the save data to anything that will load it (see [the world map](time-and-map.md#the-world-map)).
 
+## Which mods a save was made with
+
+Every save keeps the mods running as it was written: their IDs, names and versions. StoneForge warns the player when one is missing (see [Save backups](../getting-started/save-backups.md#saves-made-with-mods-you-dont-have)). Mods can read the same:
+
+```csharp
+SaveData.OnLoaded(context, save =>
+{
+    var changes = SaveMods.Compare(SaveMods.Loaded, SaveMods.Running);
+    foreach (var missing in changes.Missing)
+        context.Log($"{missing.Name} {missing.Version} isn't running");
+});
+```
+
+| `SaveMods` | |
+|---|---|
+| `Loaded` | The mods the save was made with, as it was loaded (`Entry(Id, Name, Version)`). Empty if none were recorded: a save from before StoneForge kept them, or no game. |
+| `Running` | The mods running now. |
+| `Compare(saved, running)` | `Missing` (by ID) and `Changed` (at another version: as saved, then running). `Any` if either has something. |
+
 ## Save backups
 
 StoneForge backs up every save before the game writes over it or deletes it: see [Save backups](../getting-started/save-backups.md).

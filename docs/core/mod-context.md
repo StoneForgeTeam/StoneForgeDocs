@@ -60,6 +60,8 @@ Anything else can be ticked with `context.AddTickable(thing)` (and stopped with 
 | `DrawGui`, `DrawHud` | Events to [draw](../ui/drawing.md) every frame: over everything, or with the game's HUD under its windows. |
 | `OnScript`, `OnCode` | [Hooks](../gml/hooks.md) by name. |
 | `LoadSprite`, `LoadSound` | Pictures and sounds from your `Assets` folder. |
+| `Assets` | Replacing the game's sprites and sounds, sounds by name, fonts: see [Assets](../content/assets.md). |
+| `Web`, `Clipboard`, `OpenUrl` | The internet, the clipboard and the browser, for a mod with those [permissions](permissions.md). |
 | `Files` | Reading and writing files. |
 | `Mods` | The other mods running: see [Using other mods](other-mods.md). |
 | `Localization` | The mod's translations: see [Localization](localization.md). |
@@ -116,7 +118,7 @@ int strip = context.LoadSprite("fx/spark.png", frames: 6);       // 6 frames sid
 int music = context.LoadSound("theme.ogg");                      // an OGG stream
 ```
 
-Paths are relative to the mod's `Assets` folder. The sprite is owned by the mod: loading the same path again reuses it, and it's retired when the mod unloads (don't delete it yourself). Both return `-1` if the file is missing or can't be loaded.
+Paths are relative to the mod's `Assets` folder. The sprite is owned by the mod: loading the same path again reuses it, and it's retired when the mod unloads (don't delete it yourself). Both return `-1` if the file is missing or can't be loaded. To replace the game's own sprites and sounds, or load fonts, see [Assets](../content/assets.md).
 
 ## Files
 
@@ -137,6 +139,6 @@ string[] logs = files.ListFiles(files.ModFolder, "*.txt");                // ful
 
 `Exists`, `DirectoryExists`, `ReadAllText`, `ReadAllLines`, `ReadAllBytes`, `ListFiles`, `WriteAllText`, `AppendAllText`, `WriteAllBytes`, `Delete`, `CreateDirectory`. A path outside what's allowed throws `UnauthorizedAccessException`.
 
-## Trusted mods
+## Permissions and trusted mods
 
-A mod can ask for full access with `"trusted": true` in its `mod.json`: its own DLLs, the whole of .NET (networking, threads, files, reflection) and `Game.CallBuiltinUnrestricted`. It runs only once the player allows it in the Mods window, warned that it can do anything a program on their PC can. Ask for it only when a mod truly needs it, such as for multiplayer networking.
+A mod can ask for specific ways out of the sandbox in its `mod.json` - `"permissions": ["network", "clipboard", "browser"]` - or for full access, `"trusted": true`. Either way it runs only once the player allows it in the Mods window. See [Permissions and trusted mods](permissions.md).
