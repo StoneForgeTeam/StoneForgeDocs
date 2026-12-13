@@ -2,7 +2,7 @@
 
 ## Requirements
 
-* Stoneshard, on the default (native) branch or the **VM modbranch**. Mods with GML of their own, and MSL mods, need the VM modbranch: see [Native and VM branches](game-branches.md).
+* Stoneshard, on the default (native) branch or the **VM modbranch**. Mods with GML of their own, and MSL mods, need the VM modbranch: see [Native and VM branches](game-branches.md). StoneForge 1.0 is tested with Stoneshard 0.9.4.25; a game update can need a StoneForge update.
 * The **.NET 10 Windows Desktop Runtime, x64**: [download](https://dotnet.microsoft.com/download/dotnet/10.0). It covers every kind of mod. The base .NET 10 Runtime is enough for StoneForge's own C# mods, but [MSL mods](msl-mods.md) need the Desktop one. The installer tells you if it's missing.
 
 StoneForge uses UndertaleModLib 0.9.2.0 and Underanalyzer directly to patch game data. Game data is read from your local install.

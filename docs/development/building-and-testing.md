@@ -31,6 +31,13 @@ dotnet test StoneForge.Patcher.Tests -c Release
 $env:STONEFORGE_TEST_DATA = "C:\path\to\unpatched-data.win"; dotnet test StoneForge.Patcher.Tests -c Release
 ```
 
+The MSL integration tests also need an MSL package and, for the Enhanced ones, the MSL Enhanced runtime. Without them they're skipped (the Release workflow sets both, and fails if it can't):
+
+| Variable | |
+|---|---|
+| `STONEFORGE_TEST_SML` | A trusted `.sml` package, such as one of the game's `mods\HelloStoneshard.sml`. |
+| `STONEFORGE_TEST_MSLE` | The MSL Enhanced runtime's folder: `lib\MSLE` in the repository. |
+
 The offline tests (`StoneForge.Tests`, xUnit) need no game: the mod sandbox cases, ModFiles' path rules, the loader against a fake bridge, the context APIs and GML bindings. Run `dotnet test StoneForge.Tests -c Release`, or both projects from Visual Studio's Test Explorer.
 
 Use a disposable game copy for live testing. Packaging rejects stale UndertaleModTool application and Serilog DLLs; clean/rebuild the patcher if that check fails. An installed upgrade removes obsolete files recorded in StoneForge's installation manifest.
