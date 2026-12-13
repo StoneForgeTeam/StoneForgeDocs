@@ -57,7 +57,7 @@ StoneForge can update itself as the game starts (since 0.9.14). Add `--update` t
 "<Stoneshard>\dotnet\patcher\StoneForge.Patcher.exe" run --update %command%
 ```
 
-At most once an hour, it checks GitHub for a newer release and installs it if it's the same minor version: 0.9.x to a later 0.9.x. A new minor version (0.10.0) can need mods updated, so it's only announced. If anything goes wrong, the game starts with what's installed.
+At most once an hour, it checks GitHub for a newer release and installs it if it's the same major version: 1.x to a later 1.x. A new major version (2.0.0) can need mods updated, so it's only announced. If anything goes wrong, the game starts with what's installed.
 
 ## Uninstall
 
